@@ -1,13 +1,10 @@
-"use client";
-
 import Link from "next/link";
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-50 flex h-16 w-full items-center justify-between border-b border-gray-200 bg-white px-6 shadow-sm">
-
-      {/* Logo and Application Name */}
-      <Link href="/dashboard" className="flex items-center gap-3">
+    <>
+    {/* Logo and Application Name */}
+      <Link href="/" className="flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-700 text-lg font-bold text-white">
           AK
         </div>
@@ -93,6 +90,6 @@ export default function Header() {
         </button>
 
       </div>
-    </header>
+    </>
   );
 }

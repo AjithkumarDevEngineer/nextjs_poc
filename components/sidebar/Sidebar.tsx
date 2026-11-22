@@ -17,9 +17,7 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="flex min-h-full w-64 flex-col border-r border-gray-200 bg-white">
-
-      <nav className="flex-1 space-y-1 p-3">
+     <nav className="flex-1 space-y-1 p-3">
         <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
           Workspace
         </p>
@@ -27,7 +25,7 @@ export default function Sidebar() {
         {menuItems.map((item) => {
           const isActive =
             pathname === item.href ||
-            (item.href !== "/dashboard" &&
+            (item.href !== "/business_report" &&
               item.href !== "/reports" &&
               pathname.startsWith(item.href + "/"));
 
@@ -48,7 +46,6 @@ export default function Sidebar() {
             </Link>
           );
         })}
-      </nav>      
-    </aside>
+      </nav> 
   );
 }
