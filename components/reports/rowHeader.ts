@@ -1,0 +1,72 @@
+type ReportDefinition = {
+    id: string;
+    label: string;
+    editable: boolean;
+    bold: boolean;
+};
+export const reportDefinitions: Record<string, ReportDefinition[]> = {
+    financial: [
+        { id: "sales", label: "Sales", editable: true, bold: true },
+        { id: "otherIncome", label: "Other Income", editable: true, bold: false },
+        { id: "revenue", label: "Revenue", editable: false, bold: true },
+        { id: "costOfSales", label: "Cost of Sales", editable: true, bold: false },
+        { id: "grossProfit", label: "Gross Profit", editable: false, bold: true },
+        { id: "employeeCost", label: "Employee Cost", editable: true, bold: false },
+        { id: "operatingExpenses", label: "Operating Expenses", editable: true, bold: false },
+        { id: "ebitda", label: "EBITDA", editable: false, bold: true },
+        { id: "depreciation", label: "Depreciation", editable: true, bold: false },
+        { id: "ebit", label: "EBIT", editable: false, bold: true },
+        { id: "interest", label: "Interest", editable: true, bold: false },
+        { id: "pbt", label: "Profit Before Tax (PBT)", editable: false, bold: true },
+        { id: "tax", label: "Tax", editable: true, bold: false },
+        { id: "netProfit", label: "Net Profit", editable: false, bold: true },
+        { id: "accountsReceivable", label: "Accounts Receivable", editable: true, bold: false },
+        { id: "accountsPayable", label: "Accounts Payable", editable: true, bold: false },
+        { id: "operatingCashFlow", label: "Operating Cash Flow", editable: true, bold: true },
+        { id: "investingCashFlow", label: "Investing Cash Flow", editable: true, bold: false },
+        { id: "financingCashFlow", label: "Financing Cash Flow", editable: true, bold: false },
+    ],
+
+    operational: [
+        { id: "unitsSold", label: "Units Sold", editable: true, bold: false },
+        { id: "unitsReturned", label: "Units Returned", editable: true, bold: false },
+        { id: "totalOrders", label: "Total Orders", editable: true, bold: true },
+        { id: "completedOrders", label: "Completed Orders", editable: true, bold: false },
+        { id: "pendingOrders", label: "Pending Orders", editable: true, bold: false },
+        { id: "cancelledOrders", label: "Cancelled Orders", editable: true, bold: false },
+        { id: "newCustomers", label: "New Customers", editable: true, bold: false },
+        { id: "existingCustomers", label: "Existing Customers", editable: true, bold: false },
+        { id: "activeCustomers", label: "Active Customers", editable: false, bold: true },
+        { id: "salesTarget", label: "Sales Target", editable: true, bold: false },
+        { id: "salesRepresentatives", label: "Sales Representatives", editable: true, bold: false },
+        { id: "deliveries", label: "Total Deliveries", editable: true, bold: false },
+        { id: "successfulDeliveries", label: "Successful Deliveries", editable: true, bold: true },
+        { id: "inventoryOpening", label: "Opening Inventory", editable: true, bold: false },
+        { id: "inventoryReceived", label: "Inventory Received", editable: true, bold: false },
+        { id: "inventoryClosing", label: "Closing Inventory", editable: true, bold: true },
+        { id: "returnOrders", label: "Return Orders", editable: true, bold: false },
+    ],
+
+    sales: [
+        { id: "totalSales", label: "Total Sales", editable: true, bold: true },
+        { id: "grossSales", label: "Gross Sales", editable: true, bold: false },
+        { id: "netSales", label: "Net Sales", editable: true, bold: true },
+        { id: "salesReturns", label: "Sales Returns", editable: true, bold: false },
+        { id: "salesDiscount", label: "Sales Discount", editable: true, bold: false },
+        { id: "salesTarget", label: "Sales Target", editable: true, bold: false },
+        { id: "salesAchieved", label: "Sales Achieved", editable: true, bold: true },
+        { id: "salesGrowth", label: "Sales Growth (%)", editable: true, bold: false },
+        { id: "salesVariance", label: "Sales Variance", editable: true, bold: false },
+        { id: "averageOrderValue", label: "Average Order Value", editable: true, bold: false },
+        { id: "totalOrders", label: "Total Orders", editable: true, bold: false },
+        { id: "newCustomers", label: "New Customers", editable: true, bold: false },
+        { id: "existingCustomers", label: "Existing Customers", editable: true, bold: false },
+        { id: "salesLeads", label: "Sales Leads", editable: true, bold: false },
+        { id: "convertedLeads", label: "Converted Leads", editable: true, bold: false },
+        { id: "conversionRate", label: "Conversion Rate (%)", editable: true, bold: true },
+        { id: "salesRepresentatives", label: "Sales Representatives", editable: true, bold: false },
+        { id: "topSellingProducts", label: "Top Selling Products", editable: true, bold: false },
+        { id: "productReturns", label: "Product Returns", editable: true, bold: false },
+        { id: "customerAcquisitionCost", label: "Customer Acquisition Cost", editable: true, bold: false },
+    ],
+};

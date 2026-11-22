@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const menuItems = [
-  { name: "Dashboard", href: "/dashboard", icon: "▦" },
+  { name: "Dashboard", href: "/", icon: "▦" },
   { name: "All Reports", href: "/reports", icon: "▤" },
   { name: "Sales Reports", href: "/reports/sales", icon: "↗" },
   { name: "Financial Reports", href: "/reports/finance", icon: "₹" },
