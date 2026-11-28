@@ -12,7 +12,8 @@
     "@silevis/reactgrid": "^4.1.17",
     "next": "^16.4.6",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "resend": "^6.41.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
