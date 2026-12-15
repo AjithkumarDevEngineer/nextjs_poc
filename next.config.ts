@@ -15,14 +15,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // async rewrites() {
-  //   return [
-  //     {
-  //       source: "/",
-  //       destination: "/dashboard",
-  //     },
-  //   ];
-  // },
+  async redirects() {
+    return [
+      {
+        source: "/",
+        destination: "/portfolio",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

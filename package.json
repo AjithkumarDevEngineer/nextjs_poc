@@ -9,11 +9,12 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@ant-design/icons": "^6.3.4",
+    "@emailjs/browser": "^5.0.3",
     "@silevis/reactgrid": "^4.1.17",
     "next": "^16.4.6",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "resend": "^6.41.0"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",

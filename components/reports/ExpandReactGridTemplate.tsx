@@ -2,7 +2,6 @@
 import React from "react";
 
 import {
-    Cell,
     CellTemplate,
     Compatible,
     getCellProperty,
@@ -13,9 +12,7 @@ import { ExpandBodyCell, ExpandHeaderCell } from "../interface/reactGridInterfac
 
 
 
-export class ExpandBodyTemplate
-    implements CellTemplate<ExpandBodyCell> {
-
+export const ExpandBodyTemplate: CellTemplate<ExpandBodyCell> = {
     getCompatibleCell(
         cell: Uncertain<ExpandBodyCell>
     ): Compatible<ExpandBodyCell> {
@@ -27,7 +24,7 @@ export class ExpandBodyTemplate
             text,
             value: Number.NaN,
         };
-    }
+    },
 
     update(
         cell: Compatible<ExpandBodyCell>,
@@ -38,8 +35,7 @@ export class ExpandBodyTemplate
             ...cell,
             ...cellToMerge,
         });
-    }
-
+    },
     render(
         cell: Compatible<ExpandBodyCell>,
         _isInEditMode: boolean,
@@ -81,19 +77,18 @@ export class ExpandBodyTemplate
                     textAlign: "left",
                 }}
             >
-                <span>
-                    {cell.expanded ? "▼" : "▶"}
+                <span>{cell.text}</span>
+                 <span style={{ fontWeight: 900 }}>
+                    {cell.expanded ? "❯" : "❮"}
                 </span>
 
-                <span>{cell.text}</span>
             </button>
         );
     }
 }
 
 
-export class ExpandHeaderTemplate
-    implements CellTemplate<ExpandHeaderCell> {
+export const ExpandHeaderTemplate: CellTemplate<ExpandHeaderCell> = {
 
     getCompatibleCell(
         cell: Uncertain<ExpandHeaderCell>
@@ -106,18 +101,18 @@ export class ExpandHeaderTemplate
             text,
             value: Number.NaN,
         };
-    }
+    },
 
     update(
         cell: Compatible<ExpandHeaderCell>,
         cellToMerge: UncertainCompatible<ExpandHeaderCell>
     ): Compatible<ExpandHeaderCell> {
 
-        return this.getCompatibleCell({
+        return ExpandHeaderTemplate.getCompatibleCell({
             ...cell,
             ...cellToMerge,
         });
-    }
+    },
 
     render(
         cell: Compatible<ExpandHeaderCell>,
@@ -149,16 +144,19 @@ export class ExpandHeaderTemplate
                     padding: "0 10px",
                     border: "none",
                     background: "transparent",
-                    color: "#ffffff",
+                    color: "#000",
                     fontSize: "13px",
                     fontWeight: 700,
+                    font: "bold",
                     cursor: "pointer",
                     textAlign: "left",
                 }}
             >
-                <span>{cell.expanded ? "▼" : "▶"}</span>
                 <span>{cell.text}</span>
+                <span style={{ fontWeight: 900 }}>
+                    {cell.expanded ? "❯" : "❮"}
+                </span>
             </button>
         );
-    }
-}
+    },
+};

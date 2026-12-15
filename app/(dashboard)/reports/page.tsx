@@ -1,285 +1,131 @@
 
 "use client";
 
-import React, { useMemo, useState } from "react";
-
-import {
-    ReactGrid,
-    type Column,
-    type Row,
-    type CellChange
-} from "@silevis/reactgrid";
-
+import { useState } from "react";
+import { ReactGrid, type CellChange } from "@silevis/reactgrid";
 import "@silevis/reactgrid/styles.css";
-
 import ReportsData from "@/components/reports/report.json";
-import { ReportDefinition, reportDefinitions } from "@/components/reports/reportDefinition";
+import { reportDefinitions } from "@/components/reports/rowHeader";
 import { ExpandBodyTemplate, ExpandHeaderTemplate } from "@/components/reports/ExpandReactGridTemplate";
-import { YearKey, Quarter, ReportType, AllYearsData, SalesReportData, QuarterlyValues, FinancialData, OperationalData, SalesData, ExpandHeaderCell } from "@/components/interface/reactGridInterface";
+import { YearKey, Quarter, ReportType, AllYearsData, QuarterlyValues } from "@/components/interface/reactGridInterface";
 import { QUARTERS, REPORT_TYPES, useColumnsData, YEARS } from "@/components/reports/reactgridColumns";
 import { useRowsData } from "@/components/reports/reactgridRows";
 
 
-// --------------------------------------------------
-// CONSTANTS
-// --------------------------------------------------
-
-
-
-
-
-// --------------------------------------------------
-// COMPONENT
-// --------------------------------------------------
-
 export default function FinancialReport() {
 
-
-    // JSON DATA
-
-    const [allData, setAllData] = useState<AllYearsData>(
-        ReportsData as unknown as AllYearsData
+    const [allData, setAllData] = useState<AllYearsData>(ReportsData as unknown as AllYearsData
     );
 
-    const [expandedYears, setExpandedYears] = useState<
-        Record<YearKey, boolean>
+    const [expandedYears, setExpandedYears] = useState<Record<YearKey, boolean>
     >({
-        "2025": true,
-        "2026": false,
+        "2025": true, "2026": false,
     });
 
     const columns = useColumnsData({ expandedYears: expandedYears });
     const rows = useRowsData({ expandedYears: expandedYears, setExpandedYears: setExpandedYears, allData: allData });
 
+const onCellsChanged = (changes: CellChange[]) => {
+    setAllData(previous => {
+        const updated: AllYearsData = structuredClone(previous);
 
-    // --------------------------------------------------
-    // DYNAMIC COLUMNS
-    // --------------------------------------------------
+        changes.forEach(change => {
+            const rowId = String(change.rowId);
+            const columnId = String(change.columnId);
 
+            if (!rowId.includes("::")) return;
 
+            const [reportName, itemId] = rowId.split("::");
+            if (!REPORT_TYPES.includes(reportName as ReportType)) return;
 
-    // --------------------------------------------------
-    // CALCULATE REPORT
-    // --------------------------------------------------
+            const [year, quarter] = columnId.split("-");
+            if (
+                !YEARS.includes(year as YearKey) ||
+                !QUARTERS.includes(quarter as Quarter)
+            ) return;
 
+            const report = reportName as ReportType;
+            const definition =
+                reportDefinitions[report].find(item => item.id === itemId);
 
+            if (!definition?.editable) return;
 
-    // --------------------------------------------------
-    // GET VALUE
-    // --------------------------------------------------
-
-
-
-    // --------------------------------------------------
-    // GENERATE GRID ROWS
-    // --------------------------------------------------
-
-
-
-    // --------------------------------------------------
-    // UPDATE EDITABLE CELLS
-    // --------------------------------------------------
-
-    const onCellsChanged = (changes: CellChange[]) => {
-
-        setAllData(previous => {
-
-            const updated: AllYearsData = {
-                ...previous,
+            const cell = change.newCell as {
+                value?: number | string;
+                text?: number | string;
             };
 
-            changes.forEach(change => {
+            const rawValue = cell.value ?? cell.text;
+            const newValue =
+                typeof rawValue === "string"
+                    ? Number(rawValue.replace(/,/g, "").trim())
+                    : Number(rawValue);
 
-                const rowId = String(change.rowId);
+            if (!Number.isFinite(newValue)) return;
 
-                const columnId = String(change.columnId);
+            const yearData = updated[year as YearKey];
+            const reportData =
+                yearData[report] as unknown as Record<string, QuarterlyValues>;
+            const source = reportData?.[itemId];
 
-                // IGNORE GROUP HEADERS
+            if (!source) return;
 
-                if (!rowId.includes("::")) {
-                    return;
-                }
-
-                // GET REPORT AND ROW ID
-
-                const [reportName, itemId] = rowId.split("::");
-
-                if (!REPORT_TYPES.includes(reportName as ReportType)) {
-                    return;
-                }
-
-                const report = reportName as ReportType;
-
-                // GET YEAR AND QUARTER
-
-                const parts = columnId.split("-");
-
-                if (parts.length !== 2) {
-                    return;
-                }
-
-                const year = parts[0] as YearKey;
-
-                const quarter = parts[1] as Quarter;
-
-                if (!YEARS.includes(year)) {
-                    return;
-                }
-
-                if (!QUARTERS.includes(quarter)) {
-                    return;
-                }
-
-                // CHECK EDITABLE ROW
-
-                const definition = reportDefinitions[report]
-                    .find(item => item.id === itemId);
-
-                if (!definition?.editable) {
-                    return;
-                }
-
-                // GET NEW VALUE
-
-                const newValue = Number(
-                    (change.newCell as { value?: number }).value
-                );
-
-                if (!Number.isFinite(newValue)) {
-                    return;
-                }
-
-                // GET REPORT DATA
-
-                const yearData = updated[year];
-
-                const reportData = yearData[report] as unknown as
-                    Record<string, QuarterlyValues>;
-
-                const source = reportData[itemId];
-
-                // CALCULATED ROWS ARE NOT EDITABLE
-
-                if (!source) {
-                    return;
-                }
-
-                // UPDATE JSON
-
-                const updatedReportData = {
-
+            updated[year as YearKey] = {
+                ...yearData,
+                [report]: {
                     ...reportData,
-
                     [itemId]: {
-
                         ...source,
-
-                        [quarter]: newValue,
-
+                        [quarter as Quarter]: newValue,
                     },
-
-                };
-
-                updated[year] = {
-
-                    ...yearData,
-
-                    [report]: updatedReportData,
-
-                };
-
-            });
-
-            return updated;
-
+                },
+            };
         });
 
-    };
+        return updated;
+    });
+};
 
-    // --------------------------------------------------
-    // UI
-    // --------------------------------------------------
+    console.log("rows", rows);
+    console.log("columns", columns);
+    console.log("allData", allData);
+
 
     return (
-
         <div className="min-h-screen bg-slate-50 p-6">
-
             <div className="mx-auto max-w-[1600px] space-y-5">
-
                 {/* TITLE */}
-
                 <div className="flex flex-wrap items-center justify-between gap-3">
-
                     <div>
-
-                        <h1 className="text-2xl font-bold text-slate-800">
-                            Business Reports
-                        </h1>
-
-                        <p className="text-sm text-slate-500">
-                            Financial · Operational · Sales Performance
-                            {" "}FY 2025–26
-                        </p>
-
+                        <h1 className="text-2xl font-bold text-slate-800">Business Reports</h1>
+                        <p className="text-sm text-slate-500">Financial · Operational · Sales Performance {" "}FY 2025–26</p>
                     </div>
-
-                    <span className="rounded-md bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-700">
-                        Currency: INR (₹)
-                    </span>
-
+                    <span className="rounded-md bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-700">Currency: INR (₹) </span>
                 </div>
-
                 {/* REACT GRID */}
-
                 <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-
                     <div className="overflow-x-auto">
-
                         <ReactGrid
-
                             rows={rows}
-
                             columns={columns}
-
                             onCellsChanged={onCellsChanged}
-
                             customCellTemplates={{
-
-                                header: new ExpandHeaderTemplate(),
-
-                                body: new ExpandBodyTemplate(),
-
+                                header: ExpandHeaderTemplate,
+                                body: ExpandBodyTemplate,
                             }}
-
                             enableRangeSelection
-
                             enableFillHandle
-
                             stickyTopRows={1}
-
                             stickyLeftColumns={1}
-
                         />
-
                     </div>
-
                 </div>
-
                 {/* FOOTER */}
-
                 <p className="text-xs text-slate-500">
-
-                    Blue values are editable. Calculated values and annual
-                    totals are read-only. Expand or collapse 2025 and 2026
-                    from the column header. Expand or collapse Financial,
-                    Operational and Sales from the row header.
-
+                    Blue values are editable. Calculated values and annual totals are read-only. Expand or collapse 2025 and 2026 from the column header. Expand or collapse Financial, Operational and Sales from the row header.
                     All amounts are in Indian Rupees.
-
                 </p>
-
             </div>
-
         </div>
 
     );

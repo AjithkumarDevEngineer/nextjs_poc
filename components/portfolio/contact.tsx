@@ -1,103 +1,32 @@
-
-"use client";
-
-import { useState } from "react";
+import ContactForm from "./contactForm";
 
 export default function Contact() {
-    const [loading, setLoading] = useState(false);
-    const [status, setStatus] = useState("");
-
-    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        setLoading(true);
-        setStatus("");
-
-        const form = e.currentTarget;
-        const formData = new FormData(form);
-
-        try {
-            const response = await fetch("/api/contact", {
-                method: "POST",
-                body: JSON.stringify({
-                    name: formData.get("name"),
-                    email: formData.get("email"),
-                    subject: formData.get("subject"),
-                    message: formData.get("message"),
-                }),
-                headers: {
-                    "Content-Type": "application/json",
-                },
-            });
-
-            if (!response.ok) {
-                throw new Error("Failed to send message");
-            }
-
-            setStatus("Message sent successfully!");
-            form.reset();
-        } catch {
-            setStatus("Unable to send message. Please try again.");
-        } finally {
-            setLoading(false);
-        }
-    };
-
     return (
-        <section className="mx-auto max-w-2xl">
-            <h2 className="text-3xl font-bold">
-                Let's <span className="text-blue-600">Connect</span>
-            </h2>
+        <section
+            id="contact"
+            className="scroll-mt-24 mx-auto max-w-7xl px-6 py-20"
+        >
+            {/* Section Heading */}
+            <div className="mb-12 text-center">
+                <p className="mb-3 text-sm font-bold uppercase tracking-[0.25em] text-blue-600">
+                    Get In Touch
+                </p>
 
-            <p className="mt-5 text-gray-500">
-                Interested in working together? Feel free to contact me.
-            </p>
+                <h2 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl md:text-5xl">
+                    Let's <span className="text-blue-600">Connect</span>
+                </h2>
 
-            <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+                <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-gray-500">
+                    Have a project in mind, need a developer, or want to
+                    discuss an opportunity? I'd love to hear from you.
+                    Let's build something amazing together.
+                </p>
 
-                <input
-                    type="text"
-                    name="name"
-                    placeholder="Your Name"
-                    required
-                    className="w-full rounded-lg border p-3 outline-none focus:border-blue-600"
-                />
+                <div className="mx-auto mt-6 h-1 w-20 rounded-full bg-blue-600" />
+            </div>
 
-                <input
-                    type="email"
-                    name="email"
-                    placeholder="Your Email"
-                    required
-                    className="w-full rounded-lg border p-3 outline-none focus:border-blue-600"
-                />
-
-                <input
-                    type="text"
-                    name="subject"
-                    placeholder="Subject"
-                    required
-                    className="w-full rounded-lg border p-3 outline-none focus:border-blue-600"
-                />
-
-                <textarea
-                    name="message"
-                    placeholder="Your Message"
-                    rows={5}
-                    required
-                    className="w-full rounded-lg border p-3 outline-none focus:border-blue-600"
-                />
-
-                <button
-                    type="submit"
-                    disabled={loading}
-                    className="rounded-lg bg-blue-600 px-8 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:opacity-50"
-                >
-                    {loading ? "Sending..." : "Send Message"}
-                </button>
-
-                {status && (
-                    <p className="text-sm text-gray-600">{status}</p>
-                )}
-            </form>
+            {/* Contact Components */}
+            <ContactForm />
         </section>
     );
 }

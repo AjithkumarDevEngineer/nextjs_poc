@@ -6,14 +6,7 @@ import { useMemo, useState } from "react";
 import { AllYearsData, ExpandHeaderCell, FinancialData, OperationalData, Quarter, QuarterlyValues, ReportType, SalesData, SalesReportData, YearKey } from "../interface/reactGridInterface";
 import { Row } from "@silevis/reactgrid";
 import { QUARTERS, REPORT_TYPES, sum, useColumnsData, YEARS } from "./reactgridColumns";
-import { ReportDefinition, reportDefinitions } from "./reportDefinition";
-
-
-
-// --------------------------------------------------
-// TOGGLE REPORT ROW
-// --------------------------------------------------
-
+import { ReportDefinition, reportDefinitions } from "./rowHeader";
 
 
 const getValue = (
@@ -111,6 +104,10 @@ function calculateReport(
 
                 // Ensure d is FinancialData
                 const d = data.financial as FinancialData;
+                const financialquarter1 = d.q1;
+                const financialquarter2 = d.q2;
+                const financialquarter3 = d.q3;
+                const financialquarter4 = d.q4;
 
                 const revenue =
                     (d.sales?.[q] ?? 0) +
@@ -152,6 +149,10 @@ function calculateReport(
             case "operational": {
 
                 const d = data.operational as OperationalData;
+                const operationalquarter1 = d.q1;
+                const operationalquarter2 = d.q2;
+                const operationalquarter3 = d.q3;
+                const operationalquarter4 = d.q4;
 
                 const totalOrders =
                     d.totalOrders?.[q] ?? 0;
@@ -206,6 +207,10 @@ function calculateReport(
             case "sales": {
 
                 const d = data.sales as SalesData;
+                const salesquarter1 = d.q1;
+                const salesquarter2 = d.q2;
+                const salesquarter3 = d.q3;
+                const salesquarter4 = d.q4;
 
                 const netSales =
                     (d.grossSales?.[q] ?? 0) -
@@ -298,7 +303,6 @@ export const useRowsData = ({ expandedYears, setExpandedYears, allData }: { expa
                             text: q.toUpperCase(),
                             style: {
                                 background: "#e2e8f0",
-                                color: "#334155",
                                 fontWeight: "bold",
                             },
                         }))
@@ -315,7 +319,8 @@ export const useRowsData = ({ expandedYears, setExpandedYears, allData }: { expa
                                 [year]: !previous[year],
                             })),
                             style: {
-                                background: "#334155",
+                                background: "#e2e8f0",
+                                fontWeight: "bold",                                
                                 color: "#ffffff",
                             },
                         },
@@ -357,8 +362,7 @@ export const useRowsData = ({ expandedYears, setExpandedYears, allData }: { expa
                             [report]: !previous[report],
                         })),
                         style: {
-                            background: "#334155",
-                            color: "#ffffff"
+                            background: "#ffffff",
                         },
                     } as ExpandHeaderCell,
 
@@ -369,7 +373,7 @@ export const useRowsData = ({ expandedYears, setExpandedYears, allData }: { expa
                         text: "",
 
                         style: {
-                            background: "#334155",
+                            background: "#ffffff",
                         },
 
                     })),
@@ -398,7 +402,7 @@ export const useRowsData = ({ expandedYears, setExpandedYears, allData }: { expa
                         ? "#f0f5ff"
                         : "#ffffff",
 
-                    color: "#263445",
+                    // color: "#263445",
 
                 };
 

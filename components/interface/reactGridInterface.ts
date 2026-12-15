@@ -53,6 +53,10 @@ export type FinancialData = {
     operatingCashFlow: QuarterlyValues;
     investingCashFlow: QuarterlyValues;
     financingCashFlow: QuarterlyValues;
+    q1: number;
+    q2: number;
+    q3: number;
+    q4: number;
 };
 
 export type OperationalData = {
@@ -73,6 +77,10 @@ export type OperationalData = {
     inventoryReceived: QuarterlyValues;
     inventoryClosing: QuarterlyValues;
     returnOrders: QuarterlyValues;
+    q1: number;
+    q2: number;
+    q3: number;
+    q4: number;
 };
 
 export type SalesData = {
@@ -96,5 +104,9 @@ export type SalesData = {
     topSellingProducts: QuarterlyValues;
     productReturns: QuarterlyValues;
     customerAcquisitionCost: QuarterlyValues;
+    q1: number;
+    q2: number;
+    q3: number;
+    q4: number;
 };
 
