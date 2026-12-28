@@ -5,11 +5,11 @@ import { usePathname } from "next/navigation";
 
 const menuItems = [
   // { name: "Dashboard", href: "/", icon: "▦" },
-  { name: "All Reports", href: "/reports", icon: "▤" },
-  { name: "Sales Reports", href: "/reports/sales", icon: "↗" },
-  { name: "Financial Reports", href: "/reports/finance", icon: "₹" },
-  { name: "Operational Reports", href: "/reports/operations", icon: "◷" },
-  { name: "User Management", href: "/users", icon: "♙" },
+  { name: "All Reports", href: "/viewprojects/reports", icon: "▤" },
+  { name: "Sales Reports", href: "/viewprojects/reports/sales", icon: "↗" },
+  { name: "Financial Reports", href: "/viewprojects/reports/finance", icon: "₹" },
+  { name: "Operational Reports", href: "/viewprojects/reports/operations", icon: "◷" },
+  // { name: "User Management", href: "/viewprojects/users", icon: "♙" },
   // { name: "Settings", href: "/settings", icon: "⚙" },
 ];
 
@@ -25,9 +25,10 @@ export default function Sidebar() {
       {menuItems.map((item) => {
         const isActive =
           pathname === item.href ||
-          (item.href !== "/business_report" &&
-            item.href !== "/reports" &&
-            pathname.startsWith(item.href + "/"));
+          (item.href !== "/business_report" 
+            // && item.href !== "/reports" 
+            && pathname.startsWith(item.href + "/viewprojects")
+          );
 
         return (
           <Link

@@ -89,7 +89,7 @@ function ViewProjects() {
                             {/* Project Link */}
                             <div className="pt-5 border-t border-gray-100">
                                 <a
-                                    href={`view-projects/${project.link}`}
+                                    href={`viewprojects/${project.link}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="inline-flex items-center gap-2

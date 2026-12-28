@@ -64,7 +64,7 @@ export default function Header() {
 
       {/* View Projects Button */}
       <Link
-        href="/view-projects"
+        href="/viewprojects"
         className="hidden items-center gap-2 rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-blue-800 hover:shadow-md sm:flex"
       >
         View Projects
@@ -86,7 +86,7 @@ export default function Header() {
 
       {/* Mobile Projects Link */}
       <Link
-        href="/view-projects"
+        href="/viewprojects"
         className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-800 sm:hidden"
       >
         Projects

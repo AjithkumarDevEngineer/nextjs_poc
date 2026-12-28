@@ -1,4 +1,4 @@
-import ViewProjects from "@/components/view-projects/ViewProjects";
+import ViewProjects from "@/components/viewprojects/ViewProjects";
 
 export default function Page() {
   return (
