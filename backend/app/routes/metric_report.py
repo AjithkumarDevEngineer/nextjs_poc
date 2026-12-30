@@ -1,0 +1,18 @@
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+from app.database.connection import get_db
+from app.schemas.report import MetricValueUpdate 
+from app.services.update_report_service import update_metric_value_service
+
+
+router = APIRouter(
+    prefix="/reports",
+    tags=["Quarter Update"]
+)
+
+@router.put("/metric-values-update")
+def update_metric_value(
+    data: MetricValueUpdate,
+    db: Session = Depends(get_db)
+):
+    return update_metric_value_service(data, db)
