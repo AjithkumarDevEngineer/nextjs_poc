@@ -2,7 +2,7 @@ from fastapi import Depends, HTTPException
 from sqlalchemy.orm import Session
 from app.database.connection import get_db
 from app.models.report import MetricValue
-from app.schemas.report import MetricValueUpdate
+from app.schemas.report_schemas import MetricValueUpdate
 
 def update_metric_value_service(
     data: MetricValueUpdate,

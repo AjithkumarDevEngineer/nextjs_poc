@@ -3,8 +3,8 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from app.database.connection import get_db
 from app.models.report import ( Category, Metric, MetricValue, Report, ReportYear )
-from app.schemas.report import ReportCreate
-from app.utils.create_table import check_and_create_tables
+from app.schemas.report_schemas import ReportCreate
+from app.utils.ensure_create_table import check_and_create_tables
 
 # cSpell:ignore jsonable_encoder
 from fastapi.encoders import jsonable_encoder

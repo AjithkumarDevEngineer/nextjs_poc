@@ -1,4 +1,4 @@
-from .report import (
+from .report_schemas import (
     CategoryCreate, CategoryResponse, ReportCreate, ReportResponse, ReportResponseGet
 )
 
