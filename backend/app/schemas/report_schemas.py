@@ -10,7 +10,6 @@ from pydantic import (
     model_validator
 )
 
-
 # =====================================
 # Base Schema
 # =====================================
@@ -126,24 +125,3 @@ class ReportResponseGet(BaseModel):
     data: dict[str, list[CategoryGet]]
 
 
-
-# =====================================
-# Request PUT Schemas for Report quarter(metric) values
-# =====================================
-
-
-class MetricValueQuarters(BaseModel):
-    q1: float
-    q2: float
-    q3: float
-    q4: float
-
-
-class MetricValueUpdate(BaseModel):
-    update_id: int  # MetricValue.id
-    # report_id: int
-    category_id: int
-    metric_id: int
-    values: MetricValueQuarters
-
-    model_config = ConfigDict(from_attributes=True)
