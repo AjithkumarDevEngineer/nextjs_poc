@@ -14,18 +14,18 @@ from pydantic import (
 # =====================================
 
 
-class MetricValueQuarters(BaseModel):
+class QuarterlyValues(BaseModel):
     q1: float
     q2: float
     q3: float
     q4: float
 
 
-class MetricValueUpdate(BaseModel):
-    update_id: int  # MetricValue.id
-    # report_id: int
+class MetricValueUpdate(BaseModel):   
+    report_id: int
+    year: int
     category_id: int
+    category_title: str
     metric_id: int
-    values: MetricValueQuarters
-
-    model_config = ConfigDict(from_attributes=True)
+    metric_title: str
+    values: QuarterlyValues

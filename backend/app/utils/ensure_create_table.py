@@ -1,6 +1,6 @@
 from sqlalchemy import inspect
 
-from app.models.report import Base
+from app.models.report_model import Base
 from app.database.connection import engine
 
 

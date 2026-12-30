@@ -2,7 +2,7 @@ from fastapi import Depends, HTTPException
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from app.database.connection import get_db
-from app.models.report import ( Category, Metric, MetricValue, Report, ReportYear )
+from app.models import ( Category, Metric, MetricValue, Report, ReportYear )
 from app.schemas.report_schemas import ReportCreate
 from app.utils.ensure_create_table import check_and_create_tables
 
@@ -164,6 +164,8 @@ def get_all_reports_service(db: Session = Depends(get_db)):
         result = {}
 
         for report in reports:
+            
+            
 
             for report_year in report.years:
 
