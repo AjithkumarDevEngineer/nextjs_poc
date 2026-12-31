@@ -9,9 +9,14 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "next": "16.4.3",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "@ant-design/icons": "^6.3.4",
+    "@emailjs/browser": "^5.0.3",
+    "@silevis/reactgrid": "^4.1.17",
+    "axios": "^1.23.0",
+    "next": "^16.4.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",

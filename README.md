@@ -1,36 +1,367 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
-
-First, run the development server:
-
-```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+<!-- Python -->
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+# 1. Initiate 
+python -m venv .venv
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# 2. Activate
+.\.venv\Scripts\Activate.ps1
 
-## Learn More
+# 3. Install dependencies
+python -m pip install -r requirements.txt
 
-To learn more about Next.js, take a look at the following resources:
+# 4. Run backend
+python -m uvicorn app.main:app --reload
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+<!-- MODEL -->
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+{
+  "title": "Business Reports",
+  "description": "Financial, Sales and Operational Reports",
+  "is_active": true,
+  "years": [
+    {
+      "year": 2025,
+      "categories": [
+        {
+          "category_id": "financial",
+          "title": "Financial",
+          "metrics": [
+            {
+              "metric_id": "revenue",
+              "title": "Revenue",
+              "quarters": {
+                "q1": 150000,
+                "q2": 180000,
+                "q3": 210000,
+                "q4": 220000
+              }
+            },
+            {
+              "metric_id": "expenses",
+              "title": "Expenses",
+              "quarters": {
+                "q1": 80000,
+                "q2": 90000,
+                "q3": 100000,
+                "q4": 110000
+              }
+            },
+            {
+              "metric_id": "net-profit",
+              "title": "Net Profit",
+              "quarters": {
+                "q1": 70000,
+                "q2": 90000,
+                "q3": 110000,
+                "q4": 110000
+              }
+            }
+          ]
+        },
+        {
+          "category_id": "sales",
+          "title": "Sales",
+          "metrics": [
+            {
+              "metric_id": "total-sales",
+              "title": "Total Sales",
+              "quarters": {
+                "q1": 200000,
+                "q2": 210000,
+                "q3": 220000,
+                "q4": 230000
+              }
+            },
+            {
+              "metric_id": "orders",
+              "title": "Total Orders",
+              "quarters": {
+                "q1": 1200,
+                "q2": 1300,
+                "q3": 1400,
+                "q4": 1500
+              }
+            },
+            {
+              "metric_id": "customers",
+              "title": "Customers",
+              "quarters": {
+                "q1": 800,
+                "q2": 850,
+                "q3": 900,
+                "q4": 950
+              }
+            }
+          ]
+        },
+        {
+          "category_id": "operational",
+          "title": "Operational",
+          "metrics": [
+            {
+              "metric_id": "employees",
+              "title": "Employees",
+              "quarters": {
+                "q1": 50,
+                "q2": 52,
+                "q3": 54,
+                "q4": 56
+              }
+            },
+            {
+              "metric_id": "productivity",
+              "title": "Productivity",
+              "quarters": {
+                "q1": 85,
+                "q2": 86,
+                "q3": 87,
+                "q4": 88
+              }
+            },
+            {
+              "metric_id": "projects",
+              "title": "Completed Projects",
+              "quarters": {
+                "q1": 20,
+                "q2": 22,
+                "q3": 24,
+                "q4": 26
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "categories": [
+        {
+          "category_id": "financial",
+          "title": "Financial",
+          "metrics": [
+            {
+              "metric_id": "revenue",
+              "title": "Revenue",
+              "quarters": {
+                "q1": 150000,
+                "q2": 180000,
+                "q3": 210000,
+                "q4": 220000
+              }
+            },
+            {
+              "metric_id": "expenses",
+              "title": "Expenses",
+              "quarters": {
+                "q1": 80000,
+                "q2": 90000,
+                "q3": 100000,
+                "q4": 110000
+              }
+            },
+            {
+              "metric_id": "net-profit",
+              "title": "Net Profit",
+              "quarters": {
+                "q1": 70000,
+                "q2": 90000,
+                "q3": 110000,
+                "q4": 110000
+              }
+            }
+          ]
+        },
+        {
+          "category_id": "sales",
+          "title": "Sales",
+          "metrics": [
+            {
+              "metric_id": "total-sales",
+              "title": "Total Sales",
+              "quarters": {
+                "q1": 200000,
+                "q2": 210000,
+                "q3": 220000,
+                "q4": 230000
+              }
+            },
+            {
+              "metric_id": "orders",
+              "title": "Total Orders",
+              "quarters": {
+                "q1": 1200,
+                "q2": 1300,
+                "q3": 1400,
+                "q4": 1500
+              }
+            },
+            {
+              "metric_id": "customers",
+              "title": "Customers",
+              "quarters": {
+                "q1": 800,
+                "q2": 850,
+                "q3": 900,
+                "q4": 950
+              }
+            }
+          ]
+        },
+        {
+          "category_id": "operational",
+          "title": "Operational",
+          "metrics": [
+            {
+              "metric_id": "employees",
+              "title": "Employees",
+              "quarters": {
+                "q1": 50,
+                "q2": 52,
+                "q3": 54,
+                "q4": 56
+              }
+            },
+            {
+              "metric_id": "productivity",
+              "title": "Productivity",
+              "quarters": {
+                "q1": 85,
+                "q2": 86,
+                "q3": 87,
+                "q4": 88
+              }
+            },
+            {
+              "metric_id": "projects",
+              "title": "Completed Projects",
+              "quarters": {
+                "q1": 20,
+                "q2": 22,
+                "q3": 24,
+                "q4": 26
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "categories": [
+        {
+          "category_id": "financial",
+          "title": "Financial",
+          "metrics": [
+            {
+              "metric_id": "revenue",
+              "title": "Revenue",
+              "quarters": {
+                "q1": 150000,
+                "q2": 180000,
+                "q3": 210000,
+                "q4": 220000
+              }
+            },
+            {
+              "metric_id": "expenses",
+              "title": "Expenses",
+              "quarters": {
+                "q1": 80000,
+                "q2": 90000,
+                "q3": 100000,
+                "q4": 110000
+              }
+            },
+            {
+              "metric_id": "net-profit",
+              "title": "Net Profit",
+              "quarters": {
+                "q1": 70000,
+                "q2": 90000,
+                "q3": 110000,
+                "q4": 110000
+              }
+            }
+          ]
+        },
+        {
+          "category_id": "sales",
+          "title": "Sales",
+          "metrics": [
+            {
+              "metric_id": "total-sales",
+              "title": "Total Sales",
+              "quarters": {
+                "q1": 2000,
+                "q2": 210000,
+                "q3": 220000,
+                "q4": 230000
+              }
+            },
+            {
+              "metric_id": "orders",
+              "title": "Total Orders",
+              "quarters": {
+                "q1": 1200,
+                "q2": 1300,
+                "q3": 1400,
+                "q4": 1500
+              }
+            },
+            {
+              "metric_id": "customers",
+              "title": "Customers",
+              "quarters": {
+                "q1": 800,
+                "q2": 850,
+                "q3": 900,
+                "q4": 950
+              }
+            }
+          ]
+        },
+        {
+          "category_id": "operational",
+          "title": "Operational",
+          "metrics": [
+            {
+              "metric_id": "employees",
+              "title": "Employees",
+              "quarters": {
+                "q1": 50,
+                "q2": 52,
+                "q3": 54,
+                "q4": 56
+              }
+            },
+            {
+              "metric_id": "productivity",
+              "title": "Productivity",
+              "quarters": {
+                "q1": 85,
+                "q2": 86,
+                "q3": 87,
+                "q4": 88
+              }
+            },
+            {
+              "metric_id": "projects",
+              "title": "Completed Projects",
+              "quarters": {
+                "q1": 20,
+                "q2": 22,
+                "q3": 24,
+                "q4": 26
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

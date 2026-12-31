@@ -1,0 +1,198 @@
+
+{
+  "2025": [
+    {
+      "id": "financial",
+      "title": "Financial",
+      "childrens": [
+        {
+          "id": "revenue",
+          "title": "Revenue",
+          "values": [150000, 180000, 210000, 220000]
+        },
+        {
+          "id": "expenses",
+          "title": "Expenses",
+          "values": [80000, 90000, 100000, 110000]
+        },
+        {
+          "id": "net-profit",
+          "title": "Net Profit",
+          "values": [70000, 90000, 110000, 110000]
+        }
+      ]
+    },
+    {
+      "id": "sales",
+      "title": "Sales",
+      "childrens": [
+        {
+          "id": "total-sales",
+          "title": "Total Sales",
+          "values": [200000, 210000, 220000, 230000]
+        },
+        {
+          "id": "orders",
+          "title": "Total Orders",
+          "values": [1200, 1300, 1400, 1500]
+        },
+        {
+          "id": "customers",
+          "title": "Customers",
+          "values": [800, 850, 900, 950]
+        }
+      ]
+    },
+    {
+      "id": "operational",
+      "title": "Operational",
+      "childrens": [
+        {
+          "id": "employees",
+          "title": "Employees",
+          "values": [50, 52, 54, 56]
+        },
+        {
+          "id": "productivity",
+          "title": "Productivity",
+          "values": [85, 86, 87, 88]
+        },
+        {
+          "id": "projects",
+          "title": "Completed Projects",
+          "values": [20, 22, 24, 26]
+        }
+      ]
+    }
+  ],
+  "2026": [
+    {
+      "id": "financial",
+      "title": "Financial",
+      "childrens": [
+        {
+          "id": "revenue",
+          "title": "Revenue",
+          "values": [150000, 180000, 210000, 220000]
+        },
+        {
+          "id": "expenses",
+          "title": "Expenses",
+          "values": [80000, 90000, 100000, 110000]
+        },
+        {
+          "id": "net-profit",
+          "title": "Net Profit",
+          "values": [70000, 90000, 110000, 110000]
+        }
+      ]
+    },
+    {
+      "id": "sales",
+      "title": "Sales",
+      "childrens": [
+        {
+          "id": "total-sales",
+          "title": "Total Sales",
+          "values": [200000, 210000, 220000, 230000]
+        },
+        {
+          "id": "orders",
+          "title": "Total Orders",
+          "values": [1200, 1300, 1400, 1500]
+        },
+        {
+          "id": "customers",
+          "title": "Customers",
+          "values": [800, 850, 900, 950]
+        }
+      ]
+    },
+    {
+      "id": "operational",
+      "title": "Operational",
+      "childrens": [
+        {
+          "id": "employees",
+          "title": "Employees",
+          "values": [50, 52, 54, 56]
+        },
+        {
+          "id": "productivity",
+          "title": "Productivity",
+          "values": [85, 86, 87, 88]
+        },
+        {
+          "id": "projects",
+          "title": "Completed Projects",
+          "values": [20, 22, 24, 26]
+        }
+      ]
+    }
+  ],
+  "2027": [
+    {
+      "id": "financial",
+      "title": "Financial",
+      "childrens": [
+        {
+          "id": "revenue",
+          "title": "Revenue",
+          "values": [150000, 180000, 210000, 220000]
+        },
+        {
+          "id": "expenses",
+          "title": "Expenses",
+          "values": [80000, 90000, 100000, 110000]
+        },
+        {
+          "id": "net-profit",
+          "title": "Net Profit",
+          "values": [70000, 90000, 110000, 110000]
+        }
+      ]
+    },
+    {
+      "id": "sales",
+      "title": "Sales",
+      "childrens": [
+        {
+          "id": "total-sales",
+          "title": "Total Sales",
+          "values": [2000, 210000, 220000, 230000]
+        },
+        {
+          "id": "orders",
+          "title": "Total Orders",
+          "values": [1200, 1300, 1400, 1500]
+        },
+        {
+          "id": "customers",
+          "title": "Customers",
+          "values": [800, 850, 900, 950]
+        }
+      ]
+    },
+    {
+      "id": "operational",
+      "title": "Operational",
+      "childrens": [
+        {
+          "id": "employees",
+          "title": "Employees",
+          "values": [50, 52, 54, 56]
+        },
+        {
+          "id": "productivity",
+          "title": "Productivity",
+          "values": [85, 86, 87, 88]
+        },
+        {
+          "id": "projects",
+          "title": "Completed Projects",
+          "values": [20, 22, 24, 26]
+        }
+      ]
+    }
+  ]
+}
