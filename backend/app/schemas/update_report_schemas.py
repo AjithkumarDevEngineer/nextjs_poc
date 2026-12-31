@@ -15,17 +15,15 @@ from pydantic import (
 
 
 class QuarterlyValues(BaseModel):
-    q1: float
-    q2: float
-    q3: float
-    q4: float
+    q1: Optional[float] = None
+    q2: Optional[float] = None
+    q3: Optional[float] = None
+    q4: Optional[float] = None
 
 
 class MetricValueUpdate(BaseModel):   
     report_id: int
     year: int
     category_id: int
-    category_title: str
     metric_id: int
-    metric_title: str
     values: QuarterlyValues

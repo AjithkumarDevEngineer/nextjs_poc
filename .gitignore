@@ -24,6 +24,10 @@
 /frontend/**/yarn-error.log*
 /frontend/**/.pnpm-debug.log*
 
+# Telerik / KendoReact License
+/frontend/**/telerik-license.txt
+/frontend/**/kendo-ui-license.txt
+
 # ---------- Backend: Python ----------
 /backend/**/.venv/
 /backend/**/venv/

@@ -24,12 +24,12 @@ class UpdateReportHistory(Base):
     year = Column(Integer, nullable=False)
     
     category_id = Column(Integer, nullable=False)
-    category_title = Column(String, nullable=True)
+    # category_title = Column(String, nullable=True)
 
     report_year_id = Column(Integer, ForeignKey("report_years.id"), nullable=False)
     metric_id = Column(Integer, ForeignKey("metrics.id"), nullable=False)
     
-    metric_title = Column(String, nullable=True)
+    # metric_title = Column(String, nullable=True)
 
     # Quarterly database columns
     q1 = Column(Numeric(18, 2), nullable=False, default=0)

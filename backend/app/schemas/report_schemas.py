@@ -40,7 +40,7 @@ class CategoryCreate(BaseModel):
 
 # Report Year
 class ReportYearCreate(BaseModel):
-    year: int = Field(ge=1900, le=9999, default=2026)
+    year: int = Field(ge=1900, le=9999, default_factory=lambda: datetime.now().year)
     categories: list[CategoryCreate] = Field(default_factory=list)
 
 ##### Report Create schemas #####
@@ -68,7 +68,7 @@ class MetricResponse(ORMBaseSchema):
     id: int
     code: str
     title: str
-    values: list[float] = Field(default_factory=list)
+    values: list[float] = Field(default_factory=lambda: [0, 0, 0, 0])
 
 
 # Category Response

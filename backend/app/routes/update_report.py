@@ -14,7 +14,7 @@ router = APIRouter(
     "/metric-values-update",
 )
 def update_metric_value(
-    data: MetricValueUpdate,
+    data: list[MetricValueUpdate],
     db: Session = Depends(get_db)
 ):
     return update_metric_history_service(data, db)

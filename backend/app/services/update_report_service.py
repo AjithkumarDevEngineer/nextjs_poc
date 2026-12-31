@@ -1,18 +1,23 @@
-from fastapi import Depends, HTTPException
+
+from fastapi import HTTPException
 from sqlalchemy.orm import Session
-from app.database.connection import get_db
-from app.models import ( Report, ReportYear, Category, Metric, MetricValue, UpdateReportHistory )
+from app.models import (
+    ReportYear,
+    Metric,
+    MetricValue,
+    UpdateReportHistory
+)
 from app.schemas import ( MetricValueUpdate )
 from sqlalchemy import inspect
 
 
+
+
 def update_metric_history_service(
-    data: MetricValueUpdate,
+    data: list[MetricValueUpdate],
     db: Session
 ):
     try:
-
-        # 1. Create history table only if not exists
         inspector = inspect(db.bind)
 
         if not inspector.has_table("update_report_history"):
@@ -21,97 +26,126 @@ def update_metric_history_service(
                 checkfirst=True
             )
 
-        # 2. Find report
-        report = (
-            db.query(Report)
-            .filter(Report.id == data.report_id)
-            .first()
-        )
+        updated_data = []
+        history_data = []
 
-        if not report:
-            raise HTTPException(
-                status_code=404,
-                detail="Report not found"
+        for item in data:
+
+            # 1. Find report year
+            report_year = (
+                db.query(ReportYear)
+                .filter(
+                    ReportYear.report_id == item.report_id,
+                    ReportYear.year == item.year
+                )
+                .first()
             )
 
-        # 3. Find report year
-        report_year = (
-            db.query(ReportYear)
-            .filter(
-                ReportYear.report_id == data.report_id,
-                ReportYear.year == data.year
-            )
-            .first()
-        )
+            if not report_year:
+                raise HTTPException(
+                    status_code=404,
+                    detail=f"Report year {item.year} not found"
+                )
 
-        if not report_year:
-            raise HTTPException(
-                status_code=404,
-                detail="Report year not found"
+            # 2. Find metric
+            metric = (
+                db.query(Metric)
+                .filter(Metric.id == item.metric_id)
+                .first()
             )
 
-        # 4. Find existing metric
-        metric = (
-            db.query(Metric)
-            .filter(Metric.id == data.metric_id)
-            .first()
-        )
+            if not metric:
+                raise HTTPException(
+                    status_code=404,
+                    detail=f"Metric {item.metric_id} not found"
+                )
 
-        if not metric:
-            raise HTTPException(
-                status_code=404,
-                detail="Metric not found"
+            # 3. Find existing metric value
+            existing_value = (
+                db.query(MetricValue)
+                .filter(
+                    MetricValue.report_year_id == report_year.id,
+                    MetricValue.metric_id == metric.id
+                )
+                .first()
             )
 
-        # 6. Find existing metric value
-        existing_value = (
-            db.query(MetricValue)
-            .filter(
-                MetricValue.report_year_id == report_year.id,
-                MetricValue.metric_id == metric.id
-            )
-            .first()
-        )
+            if not existing_value:
+                raise HTTPException(
+                    status_code=404,
+                    detail=f"Metric value not found for metric {metric.id}"
+                )
 
-        if not existing_value:
-            raise HTTPException(
-                status_code=404,
-                detail="Metric value not found"
+            # 4. Get only submitted quarterly values
+            new_values = item.values.model_dump(
+                exclude_unset=True,
+                exclude_none=True
             )
 
-        # 7. Create history with OLD values
-        history = UpdateReportHistory(
-            year=report_year.year,
-            category_id=metric.category_id,
-            category_title=metric.category_title,
-            report_year_id=report_year.id,
-            metric_id=metric.id,
-            metric_title=metric.title,
+            old_values = {}
+            changed_values = {}
 
-            q1=existing_value.q1,
-            q2=existing_value.q2,
-            q3=existing_value.q3,
-            q4=existing_value.q4
-        )
+            # 5. Compare old vs new values
+            for quarter, new_value in new_values.items():
 
-        db.add(history)
+                old_value = getattr(existing_value, quarter)
 
-        # 8. Update ONLY quarterly values
-        existing_value.q1 = data.values.q1
-        existing_value.q2 = data.values.q2
-        existing_value.q3 = data.values.q3
-        existing_value.q4 = data.values.q4
+                if old_value != new_value:
+                    old_values[quarter] = old_value
+                    changed_values[quarter] = new_value
 
-        # 9. Commit both operations
+            # Skip unchanged metrics
+            if not changed_values:
+                continue
+
+            # 6. Save OLD values in history
+            history = UpdateReportHistory(
+                year=report_year.year,
+                category_id=metric.category_id,
+                report_year_id=report_year.id,
+                metric_id=metric.id,
+
+                q1=old_values.get("q1", 0),
+                q2=old_values.get("q2", 0),
+                q3=old_values.get("q3", 0),
+                q4=old_values.get("q4", 0)
+            )
+
+            db.add(history)
+
+            # 7. Update only changed quarters
+            for quarter, new_value in changed_values.items():
+                setattr(existing_value, quarter, new_value)
+
+            # 8. Prepare updated response
+            updated_data.append({
+                "metric_id": metric.id,
+                "year": report_year.year,
+                "values": {
+                    "q1": float(existing_value.q1 or 0),
+                    "q2": float(existing_value.q2 or 0),
+                    "q3": float(existing_value.q3 or 0),
+                    "q4": float(existing_value.q4 or 0)
+                }
+            })
+
+            # 9. Prepare history response
+            history_data.append({
+                "metric_id": metric.id,
+                "year": report_year.year,
+                "old_values": {
+                    key: float(value or 0)
+                    for key, value in old_values.items()
+                }
+            })
+
+        # 10. Commit
         db.commit()
 
-        db.refresh(existing_value)
-        db.refresh(history)
-
         return {
-            "message": "Metric updated and history tracked successfully",
-            "updated_data": existing_value,
-            "history": history
+            "message": "Metrics updated and history tracked successfully",
+            "updated_data": updated_data,
+            "history": history_data
         }
 
     except HTTPException:

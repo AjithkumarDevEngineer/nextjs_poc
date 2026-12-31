@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from app.database.connection import get_db
-from app.schemas import ( ReportCreate, ReportResponse, MetricValueUpdate, ReportResponseGet )
+from app.schemas import ( ReportCreate, ReportResponse, ReportResponseGet )
 from app.services.report_service import create_report_service, get_all_reports_service
 
 
