@@ -1,6 +1,8 @@
+
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+
 import {
   ReactGrid,
   type Column,
@@ -10,7 +12,6 @@ import {
 
 import "@silevis/reactgrid/styles.css";
 
-import INITIAL_SECTIONS from "@/components/reports/report.json";
 import type { Year, SectionId } from "@/components/reports/interface";
 
 import {
@@ -21,10 +22,6 @@ import {
 // --------------------------------------------------
 // CONSTANTS
 // --------------------------------------------------
-
-const YEARS: Year[] = Object.keys(INITIAL_SECTIONS).map(
-  (year) => Number(year) as Year,
-);
 
 const QUARTERS = ["Q1", "Q2", "Q3", "Q4"];
 
@@ -44,15 +41,20 @@ interface ReportSectionData {
 // INITIAL DATA MERGING
 // --------------------------------------------------
 
-function getInitialSections(): ReportSectionData[] {
+function getInitialSections({
+  sectionData,
+  years,
+}: {
+  sectionData: Record<string, ReportSectionData[]>;
+  years: Year[];
+}): ReportSectionData[] {
   const merged = new Map<SectionId, ReportSectionData>();
 
-  YEARS.forEach((year) => {
-    const yearSections =
-      INITIAL_SECTIONS[String(year) as keyof typeof INITIAL_SECTIONS];
+  years.forEach((year) => {
+    const yearSections = sectionData[String(year)] ?? [];
 
     yearSections.forEach((section) => {
-      const sectionId = section.id as SectionId;
+      const sectionId = section.id;
 
       if (!merged.has(sectionId)) {
         merged.set(sectionId, {
@@ -67,14 +69,19 @@ function getInitialSections(): ReportSectionData[] {
       }
 
       const existing = merged.get(sectionId);
+
       if (!existing) return;
 
       section.childrens.forEach((item) => {
-        const child = existing.childrens.find((child) => child.id === item.id);
+        const child = existing.childrens.find(
+          (child) => child.id === item.id
+        );
 
         if (child) {
           child.values.push(
-            ...QUARTERS.map((_, index) => item.values[index] ?? 0),
+            ...QUARTERS.map(
+              (_, index) => Number(item.values[index] ?? 0)
+            )
           );
         }
       });
@@ -89,11 +96,24 @@ function getInitialSections(): ReportSectionData[] {
 // --------------------------------------------------
 
 export default function FinancialReport() {
+  // API DATA
+
+  const [fetchSectionData, setFetchSectionData] = useState<
+    Record<string, ReportSectionData[]>
+  >({});
+
+  const [years, setYears] = useState<Year[]>([]);
+
+  // LOADING AND ERROR
+
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+
   // EXPANDED YEARS
 
-  const [expandedYears, setExpandedYears] = useState<Record<number, boolean>>(
-    () => Object.fromEntries(YEARS.map((year) => [year, true])),
-  );
+  const [expandedYears, setExpandedYears] = useState<
+    Record<number, boolean>
+  >({});
 
   // EXPANDED SECTIONS
 
@@ -107,7 +127,90 @@ export default function FinancialReport() {
 
   // REPORT DATA
 
-  const [sections, setSections] = useState(getInitialSections);
+  const [sections, setSections] = useState<ReportSectionData[]>([]);
+
+  // --------------------------------------------------
+  // FETCH REPORTS API
+  // --------------------------------------------------
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const getReports = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+
+        const response = await fetch("/api/viewprojects/reports", {
+          method: "GET",
+          signal: controller.signal,
+          cache: "no-store",
+        });
+
+        if (!response.ok) {
+          throw new Error(
+            `Failed to fetch reports: ${response.status}`
+          );
+        }
+
+        const res = await response.json();
+
+        const data: Record<string, ReportSectionData[]> =
+          res?.data ?? {};
+
+        const fetchedYears = Object.keys(data)
+          .map(Number)
+          .sort((a, b) => a - b) as Year[];
+
+        // UPDATE API DATA
+
+        setFetchSectionData(data);
+
+        // UPDATE YEARS
+
+        setYears(fetchedYears);
+
+        // INITIALIZE EXPANDED YEARS
+
+        setExpandedYears(
+          Object.fromEntries(
+            fetchedYears.map((year) => [year, true])
+          )
+        );
+
+        // INITIALIZE REPORT SECTIONS
+
+        const initialSections = getInitialSections({
+          sectionData: data,
+          years: fetchedYears,
+        });
+
+        setSections(initialSections);
+      } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") {
+          return;
+        }
+
+        console.error("Error fetching reports:", error);
+
+        setError(
+          error instanceof Error
+            ? error.message
+            : "Something went wrong while fetching reports."
+        );
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    getReports();
+
+    return () => {
+      controller.abort();
+    };
+  }, []);
 
   // --------------------------------------------------
   // TOGGLE YEAR
@@ -142,7 +245,7 @@ export default function FinancialReport() {
         width: 230,
       },
 
-      ...YEARS.flatMap((year) =>
+      ...years.flatMap((year) =>
         expandedYears[year]
           ? [
               {
@@ -159,10 +262,10 @@ export default function FinancialReport() {
                 columnId: `${year}-annual`,
                 width: 140,
               },
-            ],
+            ]
       ),
     ],
-    [expandedYears],
+    [years, expandedYears]
   );
 
   // --------------------------------------------------
@@ -174,7 +277,7 @@ export default function FinancialReport() {
       yearToggle: YearToggleCellTemplate(toggleYear),
       sectionToggle: SectionToggleCellTemplate(toggleSection),
     }),
-    [toggleYear, toggleSection],
+    [toggleYear, toggleSection]
   );
 
   // --------------------------------------------------
@@ -195,7 +298,7 @@ export default function FinancialReport() {
           nonEditable: true,
         },
 
-        ...YEARS.flatMap((year) => {
+        ...years.flatMap((year) => {
           const cells: Row["cells"] = [
             {
               type: "yearToggle",
@@ -212,7 +315,7 @@ export default function FinancialReport() {
                 type: "header" as const,
                 text: quarter,
                 nonEditable: true,
-              })),
+              }))
             );
           }
 
@@ -224,23 +327,27 @@ export default function FinancialReport() {
     // SECTIONS
 
     sections.forEach((section) => {
-      const isExpanded = !!expandedSections[section.id as SectionId];
+      const isExpanded = !!expandedSections[section.id];
 
       // PARENT VALUES
 
-      const parentValueCells: Row["cells"] = YEARS.flatMap(
+      const parentValueCells: Row["cells"] = years.flatMap(
         (year, yearIndex) => {
           const startIndex = yearIndex * QUARTERS.length;
 
           const values = QUARTERS.map((_, quarterIndex) =>
             section.childrens.reduce(
-              (total: number, item: { values: number[] }) =>
-                total + (item.values[startIndex + quarterIndex] ?? 0),
-              0,
-            ),
+              (total, item) =>
+                total +
+                (item.values[startIndex + quarterIndex] ?? 0),
+              0
+            )
           );
 
-          const annualTotal = values.reduce((a, b) => a + b, 0);
+          const annualTotal = values.reduce(
+            (a, b) => a + b,
+            0
+          );
 
           const cells: Row["cells"] = [
             {
@@ -258,12 +365,12 @@ export default function FinancialReport() {
                 value,
                 nonEditable: true,
                 style: { color: "#333333" },
-              })),
+              }))
             );
           }
 
           return cells;
-        },
+        }
       );
 
       // PARENT ROW
@@ -287,36 +394,42 @@ export default function FinancialReport() {
       // CHILD ROWS
 
       section.childrens.forEach((item) => {
-        const valueCells: Row["cells"] = YEARS.flatMap((year, yearIndex) => {
-          const startIndex = yearIndex * QUARTERS.length;
+        const valueCells: Row["cells"] = years.flatMap(
+          (year, yearIndex) => {
+            const startIndex = yearIndex * QUARTERS.length;
 
-          const valuesData = QUARTERS.map(
-            (_, quarterIndex) => item.values[startIndex + quarterIndex] ?? 0,
-          );
-
-          const annualTotal = valuesData.reduce((a, b) => a + b, 0);
-
-          const cells: Row["cells"] = [
-            {
-              type: "text",
-              text: annualTotal.toLocaleString("en-IN"),
-              nonEditable: true,
-              style: { color: "#333333" },
-            },
-          ];
-
-          if (expandedYears[year]) {
-            cells.push(
-              ...valuesData.map((value) => ({
-                type: "number" as const,
-                value,
-                style: { color: "#eb9b94" },
-              })),
+            const valuesData = QUARTERS.map(
+              (_, quarterIndex) =>
+                item.values[startIndex + quarterIndex] ?? 0
             );
-          }
 
-          return cells;
-        });
+            const annualTotal = valuesData.reduce(
+              (a, b) => a + b,
+              0
+            );
+
+            const cells: Row["cells"] = [
+              {
+                type: "text",
+                text: annualTotal.toLocaleString("en-IN"),
+                nonEditable: true,
+                style: { color: "#333333" },
+              },
+            ];
+
+            if (expandedYears[year]) {
+              cells.push(
+                ...valuesData.map((value) => ({
+                  type: "number" as const,
+                  value,
+                  style: { color: "#eb9b94" },
+                }))
+              );
+            }
+
+            return cells;
+          }
+        );
 
         result.push({
           rowId: `child:${section.id}:${item.id}`,
@@ -327,6 +440,7 @@ export default function FinancialReport() {
               nonEditable: true,
               style: { color: "#000" },
             },
+
             ...valueCells,
           ],
         });
@@ -334,68 +448,80 @@ export default function FinancialReport() {
     });
 
     return result;
-  }, [sections, expandedYears, expandedSections]);
+  }, [sections, years, expandedYears, expandedSections]);
 
   // --------------------------------------------------
   // UPDATE QUARTERLY VALUES
   // --------------------------------------------------
 
-  const handleChanges = useCallback((changes: CellChange[]) => {
-    setSections((prev) => {
-      const updated = [...prev];
+  const handleChanges = useCallback(
+    (changes: CellChange[]) => {
+      setSections((prev) => {
+        const updated = [...prev];
 
-      changes.forEach((change) => {
-        if (change.newCell.type !== "number") return;
+        changes.forEach((change) => {
+          if (change.newCell.type !== "number") return;
 
-        const match = String(change.columnId).match(/^(\d{4})-Q([1-4])$/);
+          const match = String(change.columnId).match(
+            /^(\d{4})-Q([1-4])$/
+          );
 
-        if (!match) return;
+          if (!match) return;
 
-        const year = Number(match[1]) as Year;
-        const yearIndex = YEARS.indexOf(year);
+          const year = Number(match[1]) as Year;
+          const yearIndex = years.indexOf(year);
 
-        if (yearIndex === -1) return;
+          if (yearIndex === -1) return;
 
-        const valueIndex = yearIndex * QUARTERS.length + Number(match[2]) - 1;
+          const valueIndex =
+            yearIndex * QUARTERS.length +
+            Number(match[2]) -
+            1;
 
-        const rowId = String(change.rowId);
+          const rowId = String(change.rowId);
 
-        const sectionIndex = updated.findIndex((section) =>
-          section.childrens.some(
-            (item: { id: string }) =>
-              `child:${section.id}:${item.id}` === rowId,
-          ),
-        );
+          const sectionIndex = updated.findIndex((section) =>
+            section.childrens.some(
+              (item) =>
+                `child:${section.id}:${item.id}` === rowId
+            )
+          );
 
-        if (sectionIndex === -1) return;
+          if (sectionIndex === -1) return;
 
-        const section = updated[sectionIndex];
+          const section = updated[sectionIndex];
 
-        const childIndex = section.childrens.findIndex(
-          (item: { id: string }) => `child:${section.id}:${item.id}` === rowId,
-        );
+          const childIndex = section.childrens.findIndex(
+            (item) =>
+              `child:${section.id}:${item.id}` === rowId
+          );
 
-        const childrens = [...section.childrens];
+          if (childIndex === -1) return;
 
-        const item = childrens[childIndex];
-        const values = [...item.values];
+          const childrens = [...section.childrens];
 
-        values[valueIndex] = Number(change.newCell.value) || 0;
+          const item = childrens[childIndex];
+          const values = [...item.values];
 
-        childrens[childIndex] = {
-          ...item,
-          values,
-        };
+          values[valueIndex] =
+            Number(change.newCell.value) || 0;
 
-        updated[sectionIndex] = {
-          ...section,
-          childrens,
-        };
+          childrens[childIndex] = {
+            ...item,
+            values,
+          };
+
+          updated[sectionIndex] = {
+            ...section,
+            childrens,
+          };
+        });
+
+        return updated;
       });
-
-      return updated;
-    });
-  }, []);
+    },
+    [years]
+  );
 
   // --------------------------------------------------
   // UI
@@ -420,37 +546,101 @@ export default function FinancialReport() {
           <span className="rounded-md bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-700">
             Currency: INR (₹)
           </span>
+
+            <button
+            type="button"
+            className="rounded-md bg-blue-500 text-white px-3 py-2 cursor-pointer font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+            disabled
+            // disabled={isSaving}
+            // onClick={handleSaveChanges}
+          >
+            {/* {isSaving ? "Saving..." : "Save Changes"} */}
+            Save Changes
+          </button>
         </div>
 
         {/* REACT GRID */}
 
         <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+
           <div className="overflow-x-auto">
-            <ReactGrid
-              rows={rows}
-              columns={columns}
-              customCellTemplates={customCellTemplates}
-              onCellsChanged={handleChanges}
-              enableRangeSelection
-              enableFillHandle
-              stickyTopRows={1}
-              stickyLeftColumns={1}
-            />
+
+            {loading ? (
+
+              <div className="flex min-h-[300px] items-center justify-center">
+                <div className="flex flex-col items-center gap-3">
+
+                  <div className="h-9 w-9 animate-spin rounded-full border-4 border-blue-500 border-t-transparent" />
+
+                  <p className="text-sm text-gray-500">
+                    Loading reports...
+                  </p>
+
+                </div>
+              </div>
+
+            ) : error ? (
+
+              <div className="flex min-h-[300px] flex-col items-center justify-center gap-3">
+
+                <p className="text-sm font-medium text-red-600">
+                  {error}
+                </p>
+
+                <button
+                  onClick={() => window.location.reload()}
+                  className="rounded-md bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700"
+                >
+                  Retry
+                </button>
+
+              </div>
+
+            ) : sections.length === 0 ? (
+
+              // EMPTY DATA
+
+              <div className="flex min-h-[300px] items-center justify-center">
+                <p className="text-sm text-gray-500">
+                  No reports available.
+                </p>
+              </div>
+
+            ) : (
+
+              // REACT GRID
+
+              <ReactGrid
+                rows={rows}
+                columns={columns}
+                customCellTemplates={customCellTemplates}
+                onCellsChanged={handleChanges}
+                enableRangeSelection
+                enableFillHandle
+                stickyTopRows={1}
+                stickyLeftColumns={1}
+              />
+
+            )}
+
           </div>
         </div>
 
         {/* DESCRIPTION */}
 
         <p className="text-xs text-slate-500">
-          Click a year header to expand or collapse quarterly columns. Click a
-          section header to show or hide its child rows. Annual values are
-          automatically calculated and read-only.
+          Click a year header to expand or collapse quarterly columns.
+          Click a section header to show or hide its child rows.
+          Annual values are automatically calculated and read-only.
         </p>
 
         <p className="mt-2 text-xs text-slate-500">
-          <span style={{ color: "#eb9b94" }}>Colored numbers</span> indicate
-          editable fields.
+          <span style={{ color: "#eb9b94" }}>
+            Colored numbers
+          </span>{" "}
+          indicate editable fields.
         </p>
+
       </div>
     </div>
   );

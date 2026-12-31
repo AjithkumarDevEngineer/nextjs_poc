@@ -6,7 +6,7 @@ from app.services.update_report_service import update_metric_history_service
 
 
 router = APIRouter(
-    prefix="/reports",
+    prefix="/viewprojects/reports",
     tags=["Quarter Update"]
 )
 

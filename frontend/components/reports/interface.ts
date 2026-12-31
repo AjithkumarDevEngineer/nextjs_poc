@@ -1,6 +1,6 @@
 import { Cell } from "@silevis/reactgrid";
 
-export type Year = 2025 | 2026 | 2027;
+export type Year = number;
 export type SectionId = "financial" | "sales" | "operational";
 
 export interface YearCell extends Cell {

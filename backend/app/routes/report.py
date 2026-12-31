@@ -6,7 +6,7 @@ from app.services.report_service import create_report_service, get_all_reports_s
 
 
 router = APIRouter(
-    prefix="/reports",
+    prefix="/viewprojects/reports",
     tags=["Reports"]
 )
 

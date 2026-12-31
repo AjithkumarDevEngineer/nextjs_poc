@@ -4,6 +4,7 @@ from sqlalchemy_utils import database_exists, create_database
 
 from app.core.config import settings
 
+from sqlalchemy.orm import declarative_base, sessionmaker
 
 DATABASE_URL = settings.DATABASE_URL
 
@@ -24,7 +25,6 @@ else:
 engine = create_engine(DATABASE_URL)
 
 
-from sqlalchemy.orm import declarative_base, sessionmaker
 
 SessionLocal = sessionmaker(
     autocommit=False,
