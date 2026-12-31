@@ -22,6 +22,14 @@ uvicorn app.main:app --reload --port 5050
 # Production 
 uvicorn app.main:app --host 0.0.0.0 --port $PORT
 
+# Backend 
+Render
+https://dashboard.render.com/
+
+# Postgres
+Neon
+https://console.neon.tech/app/org-blue-tooth-75709345/projects
+
 
 <!-- MODEL -->
 

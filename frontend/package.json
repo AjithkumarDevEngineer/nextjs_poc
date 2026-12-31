@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "kendo-ui-license activate",
+    "postinstall": "kendo-ui-license activate",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
