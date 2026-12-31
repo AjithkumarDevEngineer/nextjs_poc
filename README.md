@@ -16,6 +16,12 @@ python -m pip install -r requirements.txt
 # 4. Run backend
 python -m uvicorn app.main:app --reload
 
+# 5. Port change
+uvicorn app.main:app --reload --port 5050
+
+# Production 
+uvicorn app.main:app --host 0.0.0.0 --port $PORT
+
 
 <!-- MODEL -->
 

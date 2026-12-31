@@ -25,7 +25,5 @@ class MetricValueUpdate(BaseModel):
     report_id: int
     year: int
     category_id: int
-    category_title: str
     metric_id: int
-    metric_title: str
     values: QuarterlyValues
