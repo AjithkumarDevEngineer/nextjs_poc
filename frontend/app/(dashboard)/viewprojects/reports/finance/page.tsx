@@ -1,8 +1,17 @@
 "use client";
-import { Grid, GridColumn as Column } from "@progress/kendo-react-grid";
+import {
+  Grid,
+  GridColumn as Column,
+} from "@progress/kendo-react-grid";
 import "@progress/kendo-theme-default/dist/all.css";
+import { filterIcon } from "@progress/kendo-svg-icons";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { process, type State } from "@progress/kendo-data-query";
+import { ColumnMenu } from "@/components/utils/columnMenu";
+
+
+
 
 const QUARTERS = ["Q1", "Q2", "Q3", "Q4"];
 
@@ -14,6 +23,10 @@ interface ReportState {
 export default function FinancialOnlyGrid() {
   const [report, setReport] = useState<ReportState>({ years: [], rows: [] });
   const [loading, setLoading] = useState(true);
+  const [filter, setFilter] = useState<State["filter"]>({
+    logic: "and",
+    filters: [],
+  });
 
   useEffect(() => {
     const fetchData = async () => {
@@ -36,12 +49,41 @@ export default function FinancialOnlyGrid() {
     fetchData();
   }, []);
 
+  const gridData = useMemo(() => {
+    return process(report.rows, {
+      filter: filter,
+    });
+  }, [report.rows, filter]);
+
   if (loading) return <div>Loading financial data...</div>;
 
   return (
-    <Grid data={report.rows} autoProcessData={true} filterable={false} 
-              className="bordered-grid">
-      <Column field="metric" title="Financial Metric" width="180px" locked={true} />
+    <Grid
+       style={{
+    height: "auto",
+    border: "1px solid #ddd",
+  }}
+      data={gridData}
+      filter={filter}
+      autoProcessData={true}
+      onFilterChange={(event) => {
+        setFilter(event.filter);
+      }}
+      columnMenuIcon={filterIcon}
+      sortable={true}
+      pageable={true}
+      defaultTake={8}
+      defaultSkip={0}
+      pageSize={8}
+    >
+      <Column
+        field="metric"
+        title="Financial Metric"
+        width="180px"
+        locked={true}
+        filter="text"
+        columnMenu={ColumnMenu}
+      />
 
       {report.years.map((year) => (
         <Column key={year} title={year}>
@@ -52,6 +94,8 @@ export default function FinancialOnlyGrid() {
               title={q}
               format="{0:n0}"
               width="100px"
+              filter="numeric"
+              columnMenu={ColumnMenu}
             />
           ))}
         </Column>

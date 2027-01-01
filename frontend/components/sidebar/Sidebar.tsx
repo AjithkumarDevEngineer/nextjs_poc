@@ -6,8 +6,8 @@ import { usePathname } from "next/navigation";
 const menuItems = [
   // { name: "Dashboard", href: "/", icon: "▦" },
   { name: "All Reports", href: "/viewprojects/reports", icon: "▤" },
-  { name: "Sales Reports", href: "/viewprojects/reports/sales", icon: "↗" },
   { name: "Financial Reports", href: "/viewprojects/reports/finance", icon: "₹" },
+  { name: "Sales Reports", href: "/viewprojects/reports/sales", icon: "↗" },
   { name: "Operational Reports", href: "/viewprojects/reports/operations", icon: "◷" },
   // { name: "User Management", href: "/viewprojects/users", icon: "♙" },
   // { name: "Settings", href: "/settings", icon: "⚙" },
